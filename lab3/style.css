@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+  --ink: #19332f;
+  --green: #096455;
+  --rule: #cddbd5;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f8f4; }
+header { border-bottom: 1px solid var(--rule); background: #e7eee7; }
+.top, main { max-width: 840px; margin: auto; padding-inline: clamp(18px, 5vw, 48px); }
+.top { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.top span:first-child { font-weight: 700; }
+main { padding-block: clamp(25px, 5vw, 52px); }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.13; letter-spacing: -.04em; margin-bottom: 1rem; }
+h2 { margin-block: 1.6rem .6rem; font-size: 1.18rem; }
+.kicker { color: var(--green); margin-bottom: .45rem; font-weight: 650; }
+.intro { color: #466059; }
+a { color: var(--green); text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #b55c1d; outline-offset: 2px; }
+ol, .links { margin: 0; padding-left: 1.65rem; }
+ol li, .links li { padding-block: .35rem; }
+.homegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.controls, .row, #filters { display: flex; gap: .65rem; flex-wrap: wrap; align-items: end; }
+.controls { align-items: center; margin-bottom: 1rem; }
+input, select, button { font: inherit; }
+input:not([type=checkbox]), select { border: 1px solid #82998f; border-radius: 5px; padding: .52rem .7rem; background: white; max-width: 100%; }
+label { display: block; margin-bottom: .3rem; }
+label.check { margin: 0; }
+button { cursor: pointer; background: var(--green); color: white; border: none; padding: .58rem .95rem; border-radius: 5px; }
+button:disabled { opacity: .6; cursor: wait; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .6rem; padding: 1rem; background: #e7eee8; border-left: 3px solid var(--green); min-height: 3.5rem; }
+.items { margin: 0; padding: 0; list-style: none; }
+.items li { padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+.items small { display: block; font-size: .92rem; color: #405a50; overflow-wrap: anywhere; }
+#status { margin-block: 1rem; }
+@media (max-width: 540px) {
+  .homegrid { grid-template-columns: 1fr; gap: 0; }
+  #filters { display: grid; align-items: stretch; }
+}

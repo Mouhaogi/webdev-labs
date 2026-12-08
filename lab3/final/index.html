@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course browser · Lab 3</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="top"><span>DAUST / Lab 3</span><a href="../index.html">← All exercises</a></div></header>
+  <main>
+    <p class="kicker">Final challenge</p>
+    <h1>Course browser</h1>
+    <form id="filters">
+      <div><label for="term">Course title or code</label><input type="search" id="term" placeholder="e.g. Web"></div>
+      <div><label for="level">Level</label><select id="level"><option>All levels</option><option>Beginner</option><option>Intermediate</option></select></div>
+    </form>
+    <p id="status" role="status">Loading courses...</p>
+    <button type="button" id="retry" hidden>Try again</button>
+    <ul class="items" id="courses"></ul>
+  </main>
+</body>
+</html>
