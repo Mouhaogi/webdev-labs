@@ -28,9 +28,7 @@ function calculateWinner(squares) {
   return null;
 }
 
-export default function Board() {
-  const [squares, setSquares] = useState(Array(9).fill(null));
-  const [xIsNext, setXIsNext] = useState(true);
+function Board({ squares, xIsNext, onPlay }) {
   const winner = calculateWinner(squares);
   const player = xIsNext ? "X" : "O";
   let status = "Next player: " + player;
@@ -44,8 +42,7 @@ export default function Board() {
     if (winner || squares[index]) return;
     const nextSquares = squares.slice();
     nextSquares[index] = player;
-    setSquares(nextSquares);
-    setXIsNext(!xIsNext);
+    onPlay(nextSquares);
   }
 
   return (
@@ -64,5 +61,36 @@ export default function Board() {
         </div>
       ))}
     </>
+  );
+}
+
+export default function Game() {
+  const [history, setHistory] = useState([Array(9).fill(null)]);
+  const [currentMove, setCurrentMove] = useState(0);
+  const xIsNext = currentMove % 2 === 0;
+
+  function handlePlay(nextSquares) {
+    const previousMoves = history.slice(0, currentMove + 1);
+    setHistory([...previousMoves, nextSquares]);
+    setCurrentMove(previousMoves.length);
+  }
+
+  return (
+    <div className="game">
+      <div className="game-board">
+        <Board squares={history[currentMove]} xIsNext={xIsNext} onPlay={handlePlay} />
+      </div>
+      <div className="game-info">
+        <ol>
+          {history.map((_, move) => (
+            <li key={move}>
+              <button onClick={() => setCurrentMove(move)}>
+                {move === 0 ? "Go to game start" : "Go to move #" + move}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
