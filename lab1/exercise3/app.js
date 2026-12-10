@@ -31,8 +31,7 @@ function findProduct(list, name) {
 // TODO 4 — Return the value of the whole stock: the sum of price × stock.
 // Use reduce, starting from 0.
 function stockValue(list) {
-    
-
+    return list.reduce((total, product) => total + product.price * product.stock, 0);
 }
 
 // TODO 5 — Return a NEW product with a new price. Do not change the original:
