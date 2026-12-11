@@ -12,3 +12,5 @@ npm run dev
 ```
 
 Open the local URL shown in the terminal.
+![Winning game](won-game.png)
+
