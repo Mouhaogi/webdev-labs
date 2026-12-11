@@ -1,0 +1,8 @@
+[
+  { "code": "CS101", "title": "Introduction to Programming", "level": "Beginner" },
+  { "code": "CS110", "title": "Web Design", "level": "Beginner" },
+  { "code": "CS120", "title": "Database Basics", "level": "Beginner" },
+  { "code": "CS210", "title": "Web Development", "level": "Intermediate" },
+  { "code": "CS220", "title": "Mobile Development", "level": "Intermediate" },
+  { "code": "CS230", "title": "Data Structures", "level": "Intermediate" }
+]
